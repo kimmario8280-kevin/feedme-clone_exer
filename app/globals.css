@@ -128,3 +128,28 @@
     @apply font-sans;
   }
 }
+/* Rendered article body (MarkdownView). Token-driven; no typography plugin. */
+@layer components {
+  .markdown-body {
+    @apply text-[15px] leading-7 break-words;
+  }
+  .markdown-body > :first-child { @apply mt-0; }
+  .markdown-body :where(h1) { @apply mt-8 mb-3 text-xl font-semibold tracking-tight; }
+  .markdown-body :where(h2) { @apply mt-7 mb-2 text-lg font-semibold tracking-tight; }
+  .markdown-body :where(h3, h4, h5, h6) { @apply mt-5 mb-1.5 text-base font-semibold; }
+  .markdown-body :where(p) { @apply mb-3.5; }
+  .markdown-body :where(ul) { @apply mb-3.5 list-disc pl-6; }
+  .markdown-body :where(ol) { @apply mb-3.5 list-decimal pl-6; }
+  .markdown-body :where(li) { @apply my-1; }
+  .markdown-body :where(li > ul, li > ol) { @apply mb-0; }
+  .markdown-body :where(a) { @apply text-foreground underline underline-offset-3; }
+  .markdown-body :where(code) { @apply rounded bg-muted px-1.5 py-px font-mono text-[13px]; }
+  .markdown-body :where(pre) { @apply mb-3.5 overflow-x-auto rounded-lg bg-muted p-3.5 text-[13px] leading-relaxed; }
+  .markdown-body :where(pre code) { @apply bg-transparent p-0; }
+  .markdown-body :where(blockquote) { @apply mb-3.5 border-l-3 pl-3.5 text-muted-foreground; }
+  .markdown-body :where(table) { @apply mb-3.5 w-full border-collapse text-[13px]; }
+  .markdown-body :where(th, td) { @apply border px-2.5 py-1.5 text-left align-top; }
+  .markdown-body :where(th) { @apply bg-muted/50 font-medium; }
+  .markdown-body :where(img) { @apply my-3 h-auto max-w-full rounded-lg; }
+  .markdown-body :where(hr) { @apply my-6; }
+}
