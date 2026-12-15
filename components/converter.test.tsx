@@ -103,6 +103,16 @@ describe("입력", () => {
     expect(requestedUrl()).toBe("https://stephango.com/saw");
   });
 
+  test("입력 중인 주소에 일부만 붙여넣으면 자동으로 변환하지 않는다", async () => {
+    const { user, input } = setup();
+    await user.type(input, "https://stephango.com/");
+    await user.paste("saw");
+
+    await new Promise((r) => setTimeout(r, 20));
+    expect(input).toHaveValue("https://stephango.com/saw");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   test("프로토콜 없는 주소는 https://를 붙여 요청한다", async () => {
     const { user } = setup();
     await convert(user, "stephango.com/saw");

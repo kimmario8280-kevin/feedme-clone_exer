@@ -164,11 +164,13 @@ export function Converter() {
                   setInput(e.target.value);
                   setInvalid(false);
                 }}
-                onPaste={() => {
-                  // Read the value once the paste has landed in the field.
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData("text").trim();
+                  // Read the value once the paste has landed in the field, and
+                  // convert only when the pasted text became the whole value.
                   setTimeout(() => {
-                    const value = inputRef.current?.value ?? "";
-                    if (normalizeUrl(value)) submit(value);
+                    const value = inputRef.current?.value.trim() ?? "";
+                    if (value === pasted && normalizeUrl(value)) submit(value);
                   }, 0);
                 }}
               />
